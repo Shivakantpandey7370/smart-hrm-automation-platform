@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>OrangeHRM Automation Dashboard</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <h1>OrangeHRM Automation Dashboard</h1>
+
+        <p>Dashboard Driven Employee Automation</p>
+
+    </header>
+
+
+    <main class="container">
+
+        <section class="card">
+
+            <form id="automationForm">
+
+                <h2>Login Credentials</h2>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <h2>Employee Details</h2>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="first_name">
+                            First Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="first_name"
+                            name="first_name"
+                            placeholder="Enter first name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="last_name">
+                            Last Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="last_name"
+                            name="last_name"
+                            placeholder="Enter last name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="employee_id">
+                        Employee ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="employee_id"
+                        name="employee_id"
+                        placeholder="Enter unique employee ID"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="runButton"
+                    class="run-button"
+                >
+                    Run Automation
+                </button>
+
+            </form>
+
+
+            <div id="loading" class="loading hidden">
+
+                <div class="spinner"></div>
+
+                <p>Automation is running...</p>
+
+                <p>Please do not submit again.</p>
+
+            </div>
+
+        </section>
+
+
+        <section class="card result-card">
+
+            <h2>Automation Result</h2>
+
+            <div
+                id="statusMessage"
+                class="status neutral"
+                role="status"
+                aria-live="polite"
+            >
+                Ready to run automation.
+            </div>
+
+
+            <div id="employeeDetails" class="hidden">
+
+                <h3>Inserted Employee Details</h3>
+
+                <table>
+
+                    <tbody>
+
+                        <tr>
+                            <th>Employee ID</th>
+                            <td id="resultEmployeeId"></td>
+                        </tr>
+
+                        <tr>
+                            <th>First Name</th>
+                            <td id="resultFirstName"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Last Name</th>
+                            <td id="resultLastName"></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div id="extractionDetails" class="hidden">
+
+                <h3>Extraction Summary</h3>
+
+                <p>
+                    Total Employees Extracted:
+                    <strong id="totalEmployees"></strong>
+                </p>
+
+                <p>
+                    CSV File:
+                    <strong id="csvFile"></strong>
+                </p>
+
+            </div>
+
+
+            <div id="errorDetails" class="hidden">
+
+                <p>
+                    Failed Step:
+                    <strong id="failedStep"></strong>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>OrangeHRM Dashboard Driven Automation</p>
+
+    </footer>
+
+
+    <script src="/static/js/script.js"></script>
+
+</body>
+
+</html>
