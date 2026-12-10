@@ -139,110 +139,177 @@ Local runtime directories such as `.venv/`, `drivers/`, `output/`, `logs/`, and 
 
 ### Prerequisites
 
-- Windows with PowerShell
+
+## Getting Started
+
+Follow these simple steps to download, install, and run the application on Windows.
+
+### Prerequisites
+
+Make sure the following are installed:
+
 - Python 3.14.0 (tested version)
-- Google Chrome installed
-- Internet access to OrangeHRM and dependency/driver download services
-- Git, if cloning the repository
+- Google Chrome
+- Windows PowerShell
+- Internet connection
+- Visual Studio Code (recommended, optional)
 
-### Option 1 — Recommended: PowerShell setup
+Git is not required when downloading the ZIP file.
 
-Run the following commands in PowerShell from the project root directory.
+### Option 1 — Automatic Installation (Recommended)
 
-### Configure PowerShell for the current session
+#### Step 1: Download the Project
+
+[Download Project ZIP](https://github.com/Shivakantpandey7370/smart-hrm-automation-platform/archive/refs/heads/main.zip)
+
+Alternatively, click **Code → Download ZIP** on the GitHub repository.
+
+#### Step 2: Extract the ZIP File
+
+- Right-click the downloaded ZIP file.
+- Select **Extract All**.
+- Open the extracted `smart-hrm-automation-platform-main` folder.
+
+#### Step 3: Open the Project in VS Code
+
+- Open Visual Studio Code.
+- Select **File → Open Folder**.
+- Select the extracted project folder.
+- Open **Terminal → New Terminal**.
+- Make sure the terminal is using PowerShell and is inside the folder containing `setup.ps1` and `run.ps1`.
+
+#### Step 4: Configure PowerShell Permissions
+
+Run:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
-### Unblock trusted downloaded scripts
+This change applies only to the current PowerShell session.
 
-Review the scripts before running them.
+#### Step 5: Unblock Downloaded Scripts
+
+Review the downloaded scripts before running:
 
 ```powershell
 Unblock-File -Path .\setup.ps1, .\run.ps1
 ```
 
-### Automatic project setup
+#### Step 6: Install the Project Automatically
 
 ```powershell
 .\setup.ps1 -DownloadChromeDriver
 ```
-### Automatic Python Detection
 
-The setup script automatically detects an available Python
-installation using either the `python` command or the `py`
-launcher.
+The setup script automatically handles:
 
-If the `python` command is unavailable or affected by a
-Windows PATH or Microsoft Store alias issue, the script
-automatically falls back to `py`.
+- Python executable detection
+- Python launcher (`py`) fallback
+- Virtual environment creation
+- Dependency installation
+- Required directory creation
+- Compatible ChromeDriver download
+- Python syntax validation
 
-- Automatic Python executable detection
-- Python launcher fallback
-- No manual PATH modification required when either command works
-- Clear error message if Python is unavailable
+No manual virtual environment creation or dependency installation is required when automatic setup succeeds.
 
-The Python launcher fallback was successfully tested on
-Windows with Python 3.14.0.
+#### Step 7: Start the Application
 
-
-
-
-
-
-
-The setup script automatically creates the virtual environment,
-installs dependencies, downloads a compatible ChromeDriver,
-creates required directories, and validates Python syntax.
-
-### Start the application
+After the setup completes successfully, run:
 
 ```powershell
 .\run.ps1
 ```
 
-Open the application:
+Keep the terminal running while using the application.
 
-- Dashboard: http://127.0.0.1:8000/
-- Swagger API: http://127.0.0.1:8000/docs
+#### Step 8: Open the Application
 
-Fresh ZIP installation successfully tested on Windows
-with Python 3.14.0 on December 9, 2026.
+| Interface | URL |
+| --- | --- |
+| HRM Dashboard | http://127.0.0.1:8000/ |
+| Swagger API | http://127.0.0.1:8000/docs |
 
-The execution policy change applies only to the current
-PowerShell session. Managed devices may enforce additional restrictions.
+#### Step 9: Run the Automation
 
+1. Open the HRM Dashboard.
+2. Enter valid OrangeHRM demo credentials.
+3. Enter the employee's first name and last name.
+4. Enter an unused employee ID.
+5. Click **Run Automation**.
+6. Review the automation results.
 
-### Option 2 — Manual installation
+Use only authorized demo credentials and synthetic employee information.
 
-Create and activate a virtual environment:
+Generated files are available at:
+
+- Employee CSV: `output/employees.csv`
+- Execution logs: `logs/automation.log`
+- Failure screenshots: `screenshots/`
+
+#### Step 10: Stop the Application
+
+Press `Ctrl + C` in the server terminal.
+
+### Running the Project Again
+
+Once the initial setup has been completed, dependency installation is generally not required again.
+
+Open PowerShell in the project folder and run:
+
+```powershell
+.\run.ps1
+```
+
+If script execution is blocked in a new PowerShell session, repeat Step 4.
+
+If dependencies or browser requirements change, rerun the setup script.
+
+### Installation Verification
+
+Fresh ZIP installation and end-to-end automation were successfully tested on Windows using Python 3.14.0 on December 10, 2026.
+
+OrangeHRM availability, network connectivity, browser updates, and system security policies may affect execution.
+
+### Option 2 — Manual Installation
+
+Create a virtual environment:
+
+```powershell
+py -m venv .venv
+```
+
+If `py` is unavailable but `python` works, use:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 ```
 
 Install the required dependencies:
 
 ```powershell
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Check the installation:
+Verify the installation:
 
 ```powershell
-python -m pip check
-python -m compileall -q app
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m compileall -q app
 ```
 
-If browser initialization requires a local ChromeDriver, obtain a compatible version from the official [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/) page and place it at:
+If a local ChromeDriver is required, download a compatible version from [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/) and place it at:
 
 ```text
 drivers/chromedriver.exe
 ```
 
-Browser initialization is implemented in `app/automation/browser.py`.
+Start the application:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
 
 ## Running the Application
 
